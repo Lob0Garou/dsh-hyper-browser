@@ -1,0 +1,10 @@
+- insert:
+    - id: dsh-hyper-browser
+      name: dsh-hyper-browser
+      config:
+        defaultCarrier: background
+        dedicatedPort: 9229
+        windowPort: 9230
+        extensionPort: 37086
+        headless: true
+        allowLegacyPersonalCdp: false

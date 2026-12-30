@@ -1,0 +1,47 @@
+{
+  "name": "dsh-hyper-browser",
+  "displayName": "Hyper Browser",
+  "version": "1.0.0",
+  "description": "Ultra-fast zero-dependency 3-tier browser plugin for DeepSeek Harness: background headless CDP (9229, stealth UA), zero-modal logged-in Chrome extension bridge (37086), dedicated visible new_browser (9230), isolated incognito contexts, 1-RTT DOMSnapshot (Shadow DOM + OOPIF), 4-tier trusted click, 5-stage upload, and multi-step batching.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Yuri Queiroz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lob0Garou/dsh-hyper-browser.git"
+  },
+  "homepage": "https://github.com/Lob0Garou/dsh-hyper-browser#readme",
+  "bugs": {
+    "url": "https://github.com/Lob0Garou/dsh-hyper-browser/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "plugin",
+    "browser",
+    "cdp",
+    "chrome",
+    "automation"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "dsh-hb": "./bin/hb.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node test/extension-bridge.test.mjs && node test/e2e.test.mjs",
+    "check": "node --check lib/index.js && node --check lib/cdp-client.mjs && node --check lib/browser-manager.mjs && node --check lib/extension-bridge.mjs && node --check lib/extension-adapter.mjs && node --check lib/snapshot.mjs && node --check lib/actions.mjs && node --check lib/native-dialog.mjs && node --check lib/tools.mjs && node --check bin/hb.mjs"
+  }
+}
